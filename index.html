@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#103349" />
+  <meta name="description" content="الفُلك — متابعة المخدومين والأنشطة والافتقاد دون إنترنت." />
+  <title>الفُلك | متابعة وافتقاد المخدومين</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">◈</div><div><strong>الفُلك</strong><small>رعاية تبدأ بالانتباه</small></div></div>
+      <div class="sidebar-label">إدارة الخدمة</div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">▦</span> نظرة عامة</button>
+        <button class="nav-item" data-page="people"><span class="nav-icon">♙</span> المخدومون</button>
+        <button class="nav-item" data-page="activities"><span class="nav-icon">▤</span> الأنشطة</button>
+        <button class="nav-item" data-page="attendance"><span class="nav-icon">✓</span> تسجيل الحضور</button>
+        <button class="nav-item" data-page="followups"><span class="nav-icon">♡</span> الافتقاد والمتابعة <span id="task-nav-count" class="nav-count" hidden></span></button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span> التقارير</button>
+      </nav>
+      <div class="sidebar-label">البيانات</div>
+      <nav>
+        <button class="nav-item" data-page="import"><span class="nav-icon">↥</span> استيراد Excel (أسماء / مواعيد)</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> الإعدادات والنسخ</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="privacy-dot"></div><span>يعمل دون اتصال بالإنترنت<br><small>بياناتك محفوظة على هذا الجهاز</small></span></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-start"><button class="icon-button menu-trigger" id="menu-btn" title="القائمة" aria-label="فتح القائمة">☰</button><div class="breadcrumbs"><span>الفُلك</span><span class="crumb-sep">/</span><strong id="page-crumb">نظرة عامة</strong></div></div>
+        <div class="top-actions"><span class="offline-pill"><span></span> أوفلاين</span><button class="icon-button" id="theme-btn" aria-label="تغيير المظهر" title="فاتح / داكن">☾</button><button class="icon-button notice-button" data-page="followups" title="التنبيهات" aria-label="التنبيهات">♧<span class="alert-count" id="alert-count" hidden>0</span></button></div>
+      </header>
+      <div id="storage-notice" class="storage-notice" hidden></div>
+      <div id="demo-notice" class="demo-notice" hidden>أنت تعرض بيانات تجريبية — الأسماء والأحداث افتراضية <button data-action="reset-demo">إزالة التجربة</button></div>
+      <section id="content" class="content" aria-live="polite"></section>
+      <footer class="footer">الفُلك · الإصدار 1.2 · يعمل دون اتصال · البيانات محلية لكل جهاز</footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="assets/excel.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
